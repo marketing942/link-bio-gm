@@ -13,7 +13,7 @@ Tudo fica em [`src/data/links.ts`](src/data/links.ts):
 - `instagrams`: os Instagrams do rodapé.
 - `campaignParams`: as UTMs dos links para os sites do grupo.
 
-As capas ficam em `public/capas/` e os logos das empresas em `public/empresas/`.
+A capa do Trabalhe conosco fica em `public/capas/`. Os cards e a faixa de empresas usam as marcas de `public/empresas/`.
 A logo completa (`public/grupo-mota-logo.svg`) é vetorial: não perde qualidade em nenhum tamanho.
 
 A página tem uma única versão de cores (sem modo claro/escuro).

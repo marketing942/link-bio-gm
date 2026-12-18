@@ -56,9 +56,8 @@ export type Banner = {
   title: string[];
   cta: string;
   href: string;
-  photo: string;
-  /** Ponto da foto que não pode ser cortado (CSS object-position). */
-  focus: string;
+  /** Marca mostrada à direita do card. */
+  art: { src: string; width: number; height: number };
 };
 
 /** Cards abaixo do banner. A ordem aqui é a ordem na página. */
@@ -72,8 +71,7 @@ export const banners: Banner[] = [
     title: ["Fé, disciplina", "e direcionamento."],
     cta: "Conheça o Colégio",
     href: sites.colegio,
-    photo: "/capas/colegio-cppem.jpg",
-    focus: "50% 30%",
+    art: { src: "/empresas/colegio-cppem.png", width: 533, height: 720 },
   },
   {
     event: "cppem_concursos",
@@ -83,8 +81,7 @@ export const banners: Banner[] = [
     title: ["Sua farda começa", "na preparação."],
     cta: "Quero ser aprovado",
     href: sites.concursos,
-    photo: "/capas/cppem-concursos.jpg",
-    focus: "50% 30%",
+    art: { src: "/empresas/cppem-concursos.png", width: 783, height: 720 },
   },
   {
     event: "unicive_caruaru",
@@ -94,8 +91,7 @@ export const banners: Banner[] = [
     title: ["Seu diploma,", "no seu ritmo."],
     cta: "Ver cursos",
     href: sites.unicive,
-    photo: "/capas/unicive-caruaru.jpg",
-    focus: "50% 15%",
+    art: { src: "/empresas/unicive-caruaru-branco.png", width: 388, height: 683 },
   },
   {
     event: "linkedin",
@@ -105,8 +101,7 @@ export const banners: Banner[] = [
     title: ["Acompanhe o", "nosso trabalho."],
     cta: "Seguir",
     href: sites.linkedin,
-    photo: "/capas/linkedin.jpg",
-    focus: "50% 20%",
+    art: { src: group.symbol, width: 3000, height: 3000 },
   },
 ];
 

@@ -37,7 +37,7 @@ const themes: Record<Banner["theme"], Record<"card" | "eyebrow" | "brand" | "tit
   },
 };
 
-/** Card com a foto à direita, sumindo para o texto à esquerda. */
+/** Card com o texto à esquerda e a marca à direita. */
 export function PhotoBanner({ banner, preload = false }: { banner: Banner; preload?: boolean }) {
   const t = themes[banner.theme];
 
@@ -48,16 +48,17 @@ export function PhotoBanner({ banner, preload = false }: { banner: Banner; prelo
       aria-label={`${banner.brand}: ${banner.title.join(" ")} ${banner.cta}`}
       className={`group relative block h-[250px] overflow-hidden rounded-3xl shadow-[0_18px_40px_-14px_rgba(0,0,0,.7)] ring-1 transition duration-200 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[280px] ${t.card}`}
     >
-      <div className="absolute inset-y-0 right-0 w-[52%] [mask-image:linear-gradient(to_right,transparent_0%,black_38%)]">
+      {/* a marca, inteira e sem recompressão, sobre um brilho suave */}
+      <div className="absolute inset-y-0 right-0 flex w-[38%] items-center justify-center pr-3 sm:pr-5">
+        <span className="absolute aspect-square w-[130%] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.16),transparent)]" />
         <Image
-          src={banner.photo}
+          src={banner.art.src}
           alt=""
-          fill
+          width={banner.art.width}
+          height={banner.art.height}
           preload={preload}
-          quality={90}
-          sizes="(min-width: 768px) 400px, 75vw"
-          style={{ objectPosition: banner.focus }}
-          className="object-cover transition duration-500 group-hover:scale-[1.03]"
+          unoptimized
+          className="relative max-h-[62%] w-full max-w-[150px] object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,.3)] transition duration-500 group-hover:scale-[1.05]"
         />
       </div>
 

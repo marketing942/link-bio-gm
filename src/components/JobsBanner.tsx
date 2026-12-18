@@ -10,7 +10,7 @@ export function JobsBanner() {
       href={jobs.href}
       event={jobs.event}
       aria-label={`${jobs.title} ${jobs.highlight}: ${jobs.cta}`}
-      className="group relative isolate block overflow-hidden rounded-3xl bg-[#081b40] shadow-[0_18px_40px_-14px_rgba(0,0,0,.7)] ring-1 ring-white/15 transition duration-200 hover:ring-[#fbbf2a]/70 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+      className="group relative isolate block overflow-hidden rounded-3xl bg-[#030a1f] shadow-[0_18px_40px_-14px_rgba(0,0,0,.7)] ring-1 ring-white/15 transition duration-200 hover:ring-[#fbbf2a]/70 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
     >
       <Image
         src={jobs.photo}
@@ -19,9 +19,9 @@ export function JobsBanner() {
         preload
         quality={90}
         sizes="(min-width: 768px) 1000px, 150vw"
-        className="-z-20 object-cover opacity-70 transition duration-500 group-hover:scale-[1.03]"
+        className="-z-20 object-cover opacity-30 transition duration-500 group-hover:scale-[1.03]"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#050f2b]/95 via-[#050f2b]/65 to-[#050f2b]/10" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#030a1f] via-[#030a1f]/85 to-[#030a1f]/55" />
       {/* Símbolo do grupo em vetor: nítido em qualquer tela. */}
       <Image
         src={group.symbol}
@@ -29,7 +29,7 @@ export function JobsBanner() {
         width={3000}
         height={3000}
         unoptimized
-        className="pointer-events-none absolute right-4 top-1/2 -z-10 h-[70%] w-auto -translate-y-1/2 opacity-20 sm:right-8 md:right-14 md:h-[78%]"
+        className="pointer-events-none absolute right-4 top-1/2 -z-10 h-[70%] w-auto -translate-y-1/2 opacity-[0.14] sm:right-8 md:right-14 md:h-[78%]"
       />
 
       <div className="flex min-h-[250px] flex-col justify-center p-6 sm:min-h-[290px] sm:p-9 md:min-h-[320px] md:p-12">
