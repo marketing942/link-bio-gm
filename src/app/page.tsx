@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { FaInstagram } from "react-icons/fa6";
+import { FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { CompaniesStrip } from "@/components/CompaniesStrip";
 import { JobsBanner } from "@/components/JobsBanner";
 import { PhotoBanner } from "@/components/PhotoBanner";
 import { TrackedLink } from "@/components/TrackedLink";
-import { banners, group, instagrams } from "@/data/links";
+import { banners, footerSocials, group } from "@/data/links";
+
+const icons = { instagram: FaInstagram, linkedin: FaLinkedinIn };
 
 export default function Home() {
   return (
@@ -45,21 +47,22 @@ export default function Home() {
       <CompaniesStrip />
 
       <footer className="bg-[#061330] px-4 pb-8 pt-8 text-center">
-        <nav aria-label="Instagram das empresas">
-          <ul className="flex flex-wrap justify-center gap-2.5">
-            {instagrams.map((i) => (
-              <li key={i.handle}>
-                <TrackedLink
-                  href={i.href}
-                  event={i.event}
-                  aria-label={`Instagram ${i.name}: @${i.handle}`}
-                  className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-[13px] font-medium ring-1 ring-white/15 transition hover:bg-white hover:text-[#081b40] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                >
-                  <FaInstagram aria-hidden className="size-4" />@{i.handle}
-                </TrackedLink>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Redes do grupo" className="flex justify-center gap-4">
+          {footerSocials.map((link) => {
+            const Icon = icons[link.network];
+            return (
+              <TrackedLink
+                key={link.network}
+                href={link.href}
+                event={`footer_${link.network}`}
+                aria-label={link.label}
+                title={link.label}
+                className="grid size-12 place-items-center rounded-full bg-white/10 ring-1 ring-white/15 transition hover:bg-white hover:text-[#081b40] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                <Icon aria-hidden className="size-5" />
+              </TrackedLink>
+            );
+          })}
         </nav>
         <p className="mt-6 text-xs text-white/55">© {group.name} · Todos os direitos reservados</p>
       </footer>

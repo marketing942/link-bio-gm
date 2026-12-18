@@ -10,7 +10,7 @@ Tudo fica em [`src/data/links.ts`](src/data/links.ts):
 - `jobs`: a capa "Trabalhe conosco".
 - `banners`: os cards (Colégio CPPEM, CPPEM Concursos, Unicive Caruaru, LinkedIn). A ordem da lista é a ordem na página.
 - `companies`: a faixa "Empresas Grupo Mota".
-- `instagrams`: os Instagrams do rodapé.
+- `footerSocials`: os ícones de Instagram e LinkedIn do grupo no rodapé.
 - `campaignParams`: as UTMs dos links para os sites do grupo.
 
 A capa do Trabalhe conosco fica em `public/capas/`. Os cards e a faixa de empresas usam as marcas de `public/empresas/`.

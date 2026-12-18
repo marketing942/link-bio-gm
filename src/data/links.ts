@@ -133,9 +133,16 @@ export const companies = [
   },
 ];
 
-/** Instagram de cada empresa: só no rodapé. */
-export const instagrams = [
-  { event: "instagram_cppem", name: "CPPEM Concursos", handle: "cppemconcursos" },
-  { event: "instagram_colegio", name: "Colégio CPPEM", handle: "colegiocppem" },
-  { event: "instagram_unicive", name: "Unicive Caruaru", handle: "unicive.caruaru" },
-].map((i) => ({ ...i, href: `https://www.instagram.com/${i.handle}/` }));
+/** Redes do grupo no rodapé, só com o ícone. O Instagram aparece apenas aqui. */
+export const footerSocials = [
+  {
+    network: "instagram",
+    label: "Instagram do Grupo Mota",
+    href: "https://grupo-mota.s.gy/insta",
+  },
+  {
+    network: "linkedin",
+    label: "LinkedIn do Grupo Mota",
+    href: sites.linkedin,
+  },
+] as const;
